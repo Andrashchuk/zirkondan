@@ -1,0 +1,20 @@
+$bg: #111216;
+$alt: #17181c;
+$card: #1d1e23;
+$line: #2c2e35;
+$line2: #3a3c44;
+$line3: #5a5d66;
+$cream: #f3eee3;
+$muted: #9a9ca3;
+$text: #b9bac0;
+$text2: #d4d5d9;
+
+$md: 980px;
+$sm: 640px;
+
+$mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+$sans: 'Geologica', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+@mixin md { @media (max-width: $md) { @content; } }
+@mixin sm { @media (max-width: $sm) { @content; } }
+@mixin up-md { @media (min-width: $md + 1) { @content; } }

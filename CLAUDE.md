@@ -1,0 +1,64 @@
+# Zirkondan — пам'ятка для Claude
+
+Лендинг зуботехнічної лабораторії Zirkondan (Луцьк, @lab.zirkondan). Клієнт спілкується в Telegram @zirkondan_lab.
+Розробник: Віктор (WebRise). Відповідати українською.
+
+## Рішення
+- Свій код, без WordPress/CMS (так вирішив Віктор). Пріоритет — максимальна швидкість.
+- PHP 8 SSR + SCSS + vanilla JS, без фреймворків і зовнішніх запитів.
+- Власна адмінка-конструктор `/admin/`, де клієнт сам редагує блоки.
+- Заявки йдуть на email + Telegram-бот + CSV на сервері + Google Sheets (Apps Script).
+
+## Де що
+- `public/` — корінь сайту, саме його заливають на хостинг.
+- `public/index.php` — head (meta, OG, JSON-LD), SVG-спрайт, цикл по блоках, header/footer.
+- `public/app/data/content.json` — УВЕСЬ контент. Містить `site` (контакти, меню, SEO) і масив `blocks` [{id, type, enabled, data}].
+- `public/app/blocks/{type}.php` — шаблон кожного блоку.
+  - Типи: hero, services, works, why, allon, cycle, discount, reviews, esco, faq, order.
+  - Плюс `_header.php` і `_footer.php` (у футері є mbar і лайтбокс).
+- `public/app/schema.php` — опис полів кожного типу блоку для адмінки. Новий тип блоку = шаблон у `blocks/` + схема тут.
+- `public/app/lib.php` — хелпери:
+  - контент: `load_content`/`save_content` (з бекапами), `e()`, `img()`/`img_srcset`, `icon()`, `asset()`;
+  - доступ: `rate_limited`.
+- `public/app/icons.php` — SVG-спрайт, іконки беруться через `<use href="#i-name">`.
+- `public/app/config.default.php` + `app/data/config.php` — налаштування пошти, SMTP, Sheets і хеш пароля адміна. `config.php` створює адмінка, у git/архів не класти.
+- `public/app/mailer.php` — SMTP-клієнт (ssl/starttls) або `mail()`.
+- `public/app/telegram.php` — заявки в Telegram-бот (sendMessage + sendDocument до 49 МБ). Налаштування `telegram.token/chat_id/send_files`, в адмінці кнопки «Знайти chat_id» (getUpdates) і «Надіслати тест»; дії api.php `tg-chats`, `test-tg`.
+- `public/lead.php` — форма. Захист: honeypot `website`, ts ≥ 3 с, ліміт 6 заявок за 10 хв. Файли → `uploads/leads/Y-m/`, потім CSV, email, POST у Sheets із secret.
+- `public/admin/` — адмінка:
+  - `index.php` — вхід, при першому запуску створення пароля;
+  - `auth.php` — сесія, CSRF;
+  - `api.php` — дії load/save/upload/settings/test-mail/password/leads/backups/restore;
+  - `admin.js` — SPA, форми будуються зі схем;
+  - `admin.css`.
+- `public/assets/` — `css/main.css` (скомпільований), `js/main.js`, `fonts/` (Geologica variable, IBM Plex Mono), `img/*.webp` у варіантах `-480/-800/-1080`, `video/hero.mp4`.
+- `src/scss/` — `_tokens`, `_base`, `_header`, `_hero`, `_sections`, `main`. Збірка:
+  `cd src/scss && sass --no-source-map --style=compressed main.scss ../../public/assets/css/main.css`
+- `google-sheets/Code.gs` + `README.md` — приймач заявок у таблицю.
+- `README.md` — запуск, деплой, SMTP Gmail, nginx.
+
+## Дизайн-токени
+- Кольори:
+  - фон #111216, alt #17181C, card #1D1E23;
+  - лінії #2C2E35 / #3A3C44 / #5A5D66;
+  - cream #F3EEE3;
+  - текст: muted #9A9CA3, основний #B9BAC0 / #D4D5D9.
+- Брейкпоінти: md 980, sm 640.
+- Мобільний hero (≤767): кінематографічний, з поверхами градієнта. Статистика 2×2 під відео. Sticky-бар прихований, поки видно CTA героя, форму, клавіатуру або меню.
+
+## Пов'язане
+- Дизайн-макет: артефакт Design canvas (slug 5f421fc8-cfeb-4511-887e-c724d8580701), файл `project/Main.dc.html`.
+- Figma: файл ANZXkbJm7bjh2A3eiPns3J, фрейми «Zirkondan — десктоп 1440» (90:2) і «Zirkondan — мобайл 390» (90:1152).
+- Контакти лабораторії: +380 (97) 489 89 69, +380 (97) 997 91 77, zirkondan.stl@gmail.com.
+
+## Локальний запуск
+Увага: локально PHP 8.6 — не використовувати curl_close/imagedestroy/finfo_close (deprecated з 8.5, ламали JSON). display_errors вимкнено в lib.php.
+На ПК Віктора: подвійний клік `start-site.bat` у корені → http://127.0.0.1:8765 (порт 8080 у нього зайнятий). PHP 8.6.1 TS x64 лежить у `php/` (php.ini з gd, curl, fileinfo, mbstring, openssl).
+`cd public && php -S 127.0.0.1:8080` → `/` і `/admin/`. Потрібні розширення gd, curl, fileinfo, mbstring, openssl.
+
+## Статус (18.12.2026)
+- Зроблено: верстка, адмінка, форма й інструкції. Перевірено локально на десктопі й мобільному.
+- Не зроблено:
+  - реальні SMTP і Google Sheets;
+  - хостинг і домен;
+  - відгуки — поки заглушки «[ЗАПОВНИТИ: …]».

@@ -1,0 +1,10 @@
+public/app/data/config.php
+public/app/data/leads.csv
+public/app/data/backups/
+public/app/data/ratelimit/
+public/uploads/leads/*
+!public/uploads/leads/.keep
+public/uploads/media/*
+!public/uploads/media/.keep
+php/
+start-site.bat
