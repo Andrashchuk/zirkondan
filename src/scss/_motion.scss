@@ -1,0 +1,37 @@
+@use 'tokens' as *;
+
+// Анімації. Вмикаються класом .motion на <html> (ставиться інлайн-скриптом у <head>,
+// лише якщо користувач не просив «зменшити рух»). Без JS — усе видно одразу.
+$ease: cubic-bezier(.2, .75, .15, 1);
+
+@keyframes zd-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes zd-wipe { from { clip-path: inset(0 100% 0 0 round 6px); } to { clip-path: inset(0 0 0 0 round 6px); } }
+@keyframes zd-dot { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+.motion {
+  // Перший екран: текст піднімається по черзі, кремова плашка «закритого циклу» проходить як фреза.
+  .hero__eyebrow, .hero h1, .hero__lead, .hero__spec, .hero__cta, .hero__reel, .stats__item { animation: zd-rise .8s $ease both; }
+  .hero__eyebrow { animation-delay: .05s; }
+  .hero h1 { animation-delay: .12s; }
+  .hero h1 .hl { animation: zd-wipe .75s .5s $ease both; }
+  .hero__lead { animation-delay: .3s; }
+  .hero__spec { animation-delay: .36s; }
+  .hero__cta { animation-delay: .42s; }
+  .hero__reel { animation-delay: .62s; }
+  @for $i from 1 through 4 { .stats__item:nth-child(#{$i}) { animation-delay: #{.55 + $i * .08}s; } }
+  .hero__eyebrow .dot { animation: zd-dot 2.4s 1.2s ease-in-out infinite; }
+
+  // Поява блоків при прокрутці
+  [data-rv] { opacity: 0; transform: translateY(26px);
+    transition: opacity .7s $ease, transform .7s $ease; transition-delay: calc(var(--i, 0) * 70ms); }
+  [data-rv].in { opacity: 1; transform: none; }
+}
+
+// Мікровзаємодії (тільки для миші)
+@media (hover: hover) {
+  .why__li, .cyc__li, .rev__card, .mat, .tech, .deliv, .pay { transition: transform .3s $ease, border-color .3s; }
+  .why__li:hover, .cyc__li:hover, .rev__card:hover, .tech:hover { transform: translateY(-3px); border-color: $line2; }
+  .svc__img img, .cyc__img img, .esco__img img { transition: transform .7s $ease; }
+  .svc:hover .svc__img img, .cyc__li:hover .cyc__img img, .esco__img:hover img { transform: scale(1.05); }
+  .hero__reel { transition: transform .3s $ease, border-color .3s; &:hover { transform: translateY(-2px); border-color: rgba($cream, .32); } }
+}

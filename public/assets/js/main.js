@@ -239,3 +239,49 @@ $$('[data-ao]').forEach((ao) => {
     }
   });
 })();
+
+/* Анімації появи при прокрутці + лічильники в статистиці (лише якщо рух не вимкнено) */
+(() => {
+  if (!document.documentElement.classList.contains('motion') || !('IntersectionObserver' in window)) return;
+  const groups = [
+    '.sec .eyebrow, .sec .h2, .sec .h2 + .lead, .works__head',
+    '.svc', '.mat, .tech', '.gal__li:not([hidden])', '.why__li', '.ao__dia, .ao__item',
+    '.cyc__li', '.deliv, .pay', '.disc__in > *', '.rev', '.esco__img, .esco__txt', '.proto__box',
+    '.faq__aside, .faq__item', '.ord__in > *',
+  ];
+  const targets = new Set();
+  groups.forEach((sel) => $$(sel).forEach((el) => {
+    if (el.closest('.hero, details') || targets.has(el)) return;
+    const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
+    el.style.setProperty('--i', String(Math.min(sibs.indexOf(el), 6)));
+    el.setAttribute('data-rv', '');
+    targets.add(el);
+  }));
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add('in');
+    io.unobserve(el);
+    // Після появи прибираємо атрибут, щоб працювали звичайні hover-переходи без затримки.
+    setTimeout(() => { el.removeAttribute('data-rv'); el.classList.remove('in'); el.style.removeProperty('--i'); }, 1400);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  targets.forEach((el) => io.observe(el));
+
+  // Лічильники: 15+, 1200+, 30+ … рахують від нуля при першій появі статистики.
+  const nums = $$('.stats__m strong, .stats__d dd').filter((el) => /\d/.test(el.textContent));
+  const run = (el) => {
+    const src = el.textContent;
+    const m = src.match(/\d[\d\s\u00a0]*/);
+    if (!m) return;
+    const target = parseInt(m[0].replace(/\D/g, ''), 10);
+    if (!target || target < 3) return;
+    const t0 = performance.now(), dur = 1300;
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / dur), eased = 1 - (1 - p) ** 3;
+      el.textContent = src.replace(m[0], String(Math.round(target * eased)) + (m[0].match(/\s+$/) || [''])[0]);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = src;
+    };
+    requestAnimationFrame(tick);
+  };
+  setTimeout(() => nums.forEach(run), 650);
+})();

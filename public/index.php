@@ -56,6 +56,7 @@ foreach ($blocks as $b) {
 <?php endif; ?>
 <link rel="preload" href="assets/fonts/geologica-cyrillic-shrp-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('motion')</script>
 <link rel="stylesheet" href="<?= asset('assets/css/main.css') ?>">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 <?php if ($faq && !empty($faq['items'])): ?>
