@@ -15,7 +15,7 @@
       <p class="hero__eyebrow"><span class="dot" aria-hidden="true"></span><span class="d-only"><?= e($d['eyebrow'] ?? '') ?></span><span class="m-only"><?= e($d['eyebrowMobile'] ?? '') ?></span></p>
       <h1 id="hero-title"><?= e($d['title'] ?? '') ?> <span class="hl"><?= e($d['titleAccent'] ?? '') ?></span></h1>
       <p class="hero__lead"><?= e($d['lead'] ?? '') ?><?php if (!empty($d['leadMore'])): ?><span class="d-only"> <?= e($d['leadMore']) ?></span><?php endif; ?></p>
-      <?php if (!empty($d['spec'])): ?><p class="hero__spec m-only"><?= e($d['spec']) ?></p><?php endif; ?>
+      <?php if (!empty($d['spec'])): ?><p class="hero__spec m-only"><?= tags($d['spec']) ?></p><?php endif; ?>
       <div class="hero__cta">
         <div class="hero__btns">
           <a class="btn btn--cream btn--lg" id="hero-cta" href="#order"><?= e($site['ctaPrimary'] ?? 'Надіслати кейс') ?><?= icon('arrow', 'i arr') ?></a>

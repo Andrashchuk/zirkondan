@@ -1,7 +1,7 @@
 <?php /** @var array $d @var string $id */ $items = $d['items'] ?? []; $mats = $d['materials'] ?? []; ?>
 <section class="sec sec--alt" id="<?= e($id) ?>">
   <div class="wrap">
-    <h2 class="h2"><?= e($d['title'] ?? '') ?></h2>
+    <h2 class="h2"><?= heading($d['title'] ?? '') ?></h2>
     <?php if (!empty($d['text'])): ?><p class="lead"><?= e($d['text']) ?></p><?php endif; ?>
     <div class="svc-grid">
       <?php foreach ($items as $it): ?>
@@ -10,7 +10,7 @@
         <div class="svc__body">
           <h3><?= e($it['title'] ?? '') ?></h3>
           <?php if (!empty($it['text'])): ?><p class="svc__desc"><?= e($it['text']) ?></p><?php endif; ?>
-          <?php if (!empty($it['tags'])): ?><p class="svc__tags mono"><?= e($it['tags']) ?></p><?php endif; ?>
+          <?php if (!empty($it['tags'])): ?><p class="svc__tags"><?= tags($it['tags']) ?></p><?php endif; ?>
           <?php if (!empty($it['more'])): ?>
           <details class="svc__more"><summary>Детальніше</summary><p><?= e($it['more']) ?></p></details>
           <?php endif; ?>

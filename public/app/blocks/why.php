@@ -1,7 +1,7 @@
 <?php /** @var array $d @var string $id */ ?>
 <section class="sec" id="<?= e($id) ?>">
   <div class="wrap">
-    <h2 class="h2"><?= e($d['title'] ?? '') ?></h2>
+    <h2 class="h2"><?= heading($d['title'] ?? '') ?></h2>
     <?php if (!empty($d['text'])): ?><p class="lead lead--narrow"><?= e($d['text']) ?></p><?php endif; ?>
     <ul class="why">
       <?php foreach ($d['items'] ?? [] as $it): ?>

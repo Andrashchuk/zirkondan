@@ -3,7 +3,7 @@
   <div class="wrap ord__in">
     <div class="ord__l">
       <div>
-        <h2 class="ord__h" id="order-heading"><?= e($d['title'] ?? '') ?></h2>
+        <h2 class="ord__h" id="order-heading"><?= heading($d['title'] ?? '') ?></h2>
         <p class="ord__p"><?= e($d['text'] ?? '') ?></p>
         <p class="eyebrow eyebrow--dark"><?= e($d['stepsTitle'] ?? '') ?></p>
         <ol class="ord__ol"><?php foreach (split_list($d['steps'] ?? '', "\n") as $i => $st): ?><li><span><?= $i + 1 ?></span><?= e($st) ?></li><?php endforeach; ?></ol>

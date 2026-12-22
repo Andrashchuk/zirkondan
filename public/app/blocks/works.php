@@ -3,7 +3,7 @@
   <div class="wrap">
     <div class="works__head">
       <div>
-        <h2 class="h2" id="<?= e($id) ?>-title"><?= e($d['title'] ?? '') ?></h2>
+        <h2 class="h2" id="<?= e($id) ?>-title"><?= heading($d['title'] ?? '') ?></h2>
         <?php if (!empty($d['text'])): ?><p class="lead"><?= e($d['text']) ?></p><?php endif; ?>
       </div>
       <?php if (!empty($site['instagram'])): ?><a class="link-u" href="<?= e($site['instagram']) ?>" target="_blank" rel="noopener"><?= e($d['igText'] ?? 'Instagram') ?><?= icon('arrow-up') ?></a><?php endif; ?>
@@ -19,7 +19,7 @@
         <button type="button" class="gal__btn" aria-label="Відкрити фото: <?= e($it['title'] ?? '') ?>" data-full="<?= e(img_srcset($it['image'] ?? [])[0]) ?>" data-title="<?= e($it['title'] ?? '') ?>" data-tags="<?= e($it['tags'] ?? '') ?>">
           <?php $big = $i === 0 && count($items) >= 5; ?>
           <?= img($it['image'] ?? null, $big ? '(max-width: 640px) 150vw, 1600px' : '(max-width: 640px) 50vw, (max-width: 980px) 33vw, 25vw', ['style' => 'object-position:' . preg_replace('/[^0-9% .a-z-]/', '', (string)($it['pos'] ?? '50% 50%'))]) ?>
-          <span class="gal__cap" aria-hidden="true"><span><?= e($it['title'] ?? '') ?></span><span class="mono"><?= e($it['tags'] ?? '') ?></span></span>
+          <span class="gal__cap" aria-hidden="true"><span><?= e($it['title'] ?? '') ?></span><span class="gal__tags"><?= tags($it['tags'] ?? '') ?></span></span>
         </button>
       </li>
       <?php endforeach; ?>

@@ -6,6 +6,7 @@ from pathlib import Path
 src, out, public = sys.argv[1].rstrip('/'), Path(sys.argv[2]), sys.argv[3].rstrip('/')
 root = Path(__file__).resolve().parent.parent
 out.mkdir(parents=True, exist_ok=True)
+shutil.rmtree(out / 'assets', ignore_errors=True)  # щоб прибрані файли не лишались у копії
 shutil.copytree(root / 'public/assets', out / 'assets', dirs_exist_ok=True)
 DEMO = """<script>
 document.addEventListener('submit',function(e){var f=e.target;if(!f.matches('[data-lead]'))return;e.preventDefault();e.stopImmediatePropagation();

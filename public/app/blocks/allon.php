@@ -61,10 +61,10 @@ $first = $variants[0]['key'] ?? 'all4';
         </div>
       </div>
       <?php foreach ($variants as $v): ?><p class="ao__note" data-for="<?= e($v['key']) ?>"><?= e($v['note'] ?? '') ?></p><?php endforeach; ?>
-      <p class="ao__sch mono muted"><?= e($d['schemeNote'] ?? '') ?></p>
+      <p class="ao__sch muted"><?= e($d['schemeNote'] ?? '') ?></p>
     </div>
     <div class="ao__c2">
-      <h2 class="h2"><?= e($d['title'] ?? '') ?></h2>
+      <h2 class="h2"><?= heading($d['title'] ?? '') ?></h2>
       <?php if (!empty($d['text'])): ?><p class="lead"><?= e($d['text']) ?></p><?php endif; ?>
       <dl class="ao__dl">
         <?php foreach ($variants as $v): ?><div class="ao__item" data-for="<?= e($v['key']) ?>"><dt><?= e($v['title']) ?></dt><dd><?= e($v['text'] ?? '') ?></dd></div><?php endforeach; ?>

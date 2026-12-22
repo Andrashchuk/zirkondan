@@ -100,19 +100,19 @@ function block_schemas(): array
             'cta'           => ['type' => 'text', 'label' => 'Кнопка'],
             'ctaNote'       => ['type' => 'text', 'label' => 'Текст біля кнопки'],
         ]],
-        'cycle' => ['title' => 'Цикл виготовлення', 'fields' => [
+        'cycle' => ['title' => 'Як працюємо (цикл)', 'fields' => [
             'title' => ['type' => 'text', 'label' => 'Заголовок'],
             'text'  => ['type' => 'textarea', 'label' => 'Опис'],
             'steps' => ['type' => 'list', 'label' => 'Кроки', 'item' => 'Крок', 'fields' => [
                 'image' => $img('Фото', [480, 800]),
                 'title' => ['type' => 'text', 'label' => 'Назва'],
                 'text'  => ['type' => 'textarea', 'label' => 'Текст'],
+                'pos'   => ['type' => 'text', 'label' => 'Фокус кадру (напр. 50% 40%)'],
             ]],
-            'deliveryTitle' => ['type' => 'text', 'label' => 'Доставка: заголовок'],
-            'deliveryTo'    => ['type' => 'text', 'label' => 'Доставка до клініки'],
-            'deliveryBack'  => ['type' => 'text', 'label' => 'Доставка до лабораторії'],
-            'payBig'        => ['type' => 'text', 'label' => 'Оплата: число'],
-            'payText'       => ['type' => 'text', 'label' => 'Оплата: текст'],
+            'facts' => ['type' => 'list', 'label' => 'Умови під кроками', 'item' => 'Умова', 'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Назва'],
+                'text'  => ['type' => 'textarea', 'label' => 'Текст'],
+            ]],
         ]],
         'discount' => ['title' => 'Знижка', 'fields' => [
             'big'  => ['type' => 'text', 'label' => 'Велике число'],

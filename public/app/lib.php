@@ -80,6 +80,26 @@ function nl($v): string
     return nl2br(e($v), false);
 }
 
+/** Заголовок: прийменники не висять у кінці рядка, слова з дефісом (All-on-4, будь-якої) не розриваються. */
+function heading($v): string
+{
+    $t = e($v);
+    $t = preg_replace('/(?<![\p{L}\p{N}])(з|із|зі|в|у|о|і|й|та|до|на|по|за|від|для|без|не|як) +(?=\S)/iu', "$1\u{00A0}", $t) ?? $t;
+    return nowrap($t);
+}
+
+/** Слова з дефісом не розриваються (очікує вже екранований текст). */
+function nowrap(string $t): string
+{
+    return preg_replace('/[\p{L}\p{N}]+(?:-[\p{L}\p{N}\/]+)+[,.:;!?]?/u', '<span class="nw">$0</span>', $t) ?? $t;
+}
+
+/** Підпис «a · b · c»: крапка-роздільник не переноситься на початок рядка. */
+function tags($v): string
+{
+    return nowrap(str_replace(' · ', "\u{00A0}· ", e($v)));
+}
+
 /** Рядок «a, b, c» або багаторядковий текст → масив. */
 function split_list($v, string $sep = ','): array
 {

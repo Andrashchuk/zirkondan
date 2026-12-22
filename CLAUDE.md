@@ -31,7 +31,7 @@
   - `api.php` — дії load/save/upload/settings/test-mail/password/leads/backups/restore;
   - `admin.js` — SPA, форми будуються зі схем;
   - `admin.css`.
-- `public/assets/` — `css/main.css` (скомпільований), `js/main.js`, `fonts/` (Geologica variable, IBM Plex Mono), `img/*.webp` у варіантах `-480/-800/-1080`, `video/hero.mp4`.
+- `public/assets/` — `css/main.css` (скомпільований), `js/main.js`, `fonts/` (Geologica variable, IBM Plex Mono), `img/*.webp` у варіантах `-480/-800/-1080`, `video/hero-glaze.mp4`.
 - `src/scss/` — `_tokens`, `_base`, `_header`, `_hero`, `_sections`, `main`. Збірка:
   `cd src/scss && sass --no-source-map --style=compressed main.scss ../../public/assets/css/main.css`
 - `google-sheets/Code.gs` + `README.md` — приймач заявок у таблицю.
@@ -65,6 +65,15 @@
 - Фільтр галереї `crown` «Коронки та мости».
 - `tools/build-static.py` — збирає `docs/` для GitHub Pages: https://andrashchuk.github.io/zirkondan/ (репозиторій Andrashchuk/zirkondan). Копія з noindex.
 - `icons.php` починається з `<?php` — інакше копіювання додає в SVG зайві метадані.
+
+## Новий дизайн (22.12.2026, вечір)
+Макет і сайт збігаються: Claude Design, slug 5f421fc8-cfeb-4511-887e-c724d8580701. Правки дизайну Віктор робить спершу в макеті, потім просить перенести на сайт.
+- Перший екран: `hero-glaze.mp4` — те саме лабораторне відео на 30 с, але починається з глазурі (переставлено порядок, нічого не вирізано). Заставка `hero-glaze-poster`. Затемнення: ліворуч сильне, праворуч майже немає; на планшеті (≤980) окреме, сильніше.
+- Галерея: перша (велика) плитка — `work-35`, на телефоні 4:5. Фото `work-10` прибрано навмисно, не повертати. Перед додаванням фото дивитися, чи немає на моделях написів від руки.
+- Блок `cycle` тепер об'єднує «Переваги» й «Цикл»: `steps` (image, title, text, pos) + `facts` (title, text). Полів delivery*/pay* більше немає. Тип `why` лишився в конструкторі, але на сторінці не використовується.
+- `lib.php`: `heading()` — нерозривні прийменники й слова з дефісом у заголовках; `tags()` — підписи «a · b»; `nowrap()`.
+- Найдрібніший текст 14px (телефон 13px); моноширинний лише для міток, цифр і телефонів.
+- All-on на ≤980: порядок через `display: contents` + `order` — заголовок, перемикач, схема, текст.
 
 ## Статус (22.12.2026)
 - Працює: сайт, адмінка, форма, Telegram-бот @zirkondan_leads_bot.

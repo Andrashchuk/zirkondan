@@ -29,8 +29,8 @@ $ease: cubic-bezier(.2, .75, .15, 1);
 
 // Мікровзаємодії (тільки для миші)
 @media (hover: hover) {
-  .why__li, .cyc__li, .rev__card, .mat, .tech, .deliv, .pay { transition: transform .3s $ease, border-color .3s; }
-  .why__li:hover, .cyc__li:hover, .rev__card:hover, .tech:hover { transform: translateY(-3px); border-color: $line2; }
+  .why__li, .rev__card, .mat, .tech { transition: transform .3s $ease, border-color .3s; }
+  .why__li:hover, .rev__card:hover, .tech:hover { transform: translateY(-3px); border-color: $line2; }
   .svc__img img, .cyc__img img, .esco__img img { transition: transform .7s $ease; }
   .svc:hover .svc__img img, .cyc__li:hover .cyc__img img, .esco__img:hover img { transform: scale(1.05); }
   .hero__reel { transition: transform .3s $ease, border-color .3s; &:hover { transform: translateY(-2px); border-color: rgba($cream, .32); } }

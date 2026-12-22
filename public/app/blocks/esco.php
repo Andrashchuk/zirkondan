@@ -4,7 +4,7 @@
     <div class="esco">
       <div class="esco__img"><?= img($d['image'] ?? null, '(max-width: 980px) 100vw, 50vw') ?></div>
       <div class="esco__txt">
-        <h2 class="h2"><?= e($d['title'] ?? '') ?></h2>
+        <h2 class="h2"><?= heading($d['title'] ?? '') ?></h2>
         <p><?= e($d['text'] ?? '') ?></p>
         <?php if (!empty($d['text2'])): ?><p><?= e($d['text2']) ?></p><?php endif; ?>
         <a class="btn btn--ghost" href="#order"><?= e($d['cta'] ?? '') ?><?= icon('arrow', 'i arr') ?></a>

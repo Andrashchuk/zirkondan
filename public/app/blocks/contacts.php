@@ -5,7 +5,7 @@ $embed = preg_match('#^https://(www\.|maps\.)?google\.[a-z.]+/maps#', (string)($
 <section class="sec cnt" id="<?= e($id) ?>" aria-labelledby="<?= e($id) ?>-title">
   <div class="wrap cnt__in">
     <div class="cnt__l">
-      <h2 class="h2" id="<?= e($id) ?>-title"><?= e($d['title'] ?? '') ?></h2>
+      <h2 class="h2" id="<?= e($id) ?>-title"><?= heading($d['title'] ?? '') ?></h2>
       <?php if (!empty($d['text'])): ?><p class="lead"><?= e($d['text']) ?></p><?php endif; ?>
       <dl class="cnt__dl">
         <div><dt><?= icon('pin') ?>Адреса</dt><dd><?= e($site['address'] ?? '') ?></dd></div>
@@ -19,7 +19,7 @@ $embed = preg_match('#^https://(www\.|maps\.)?google\.[a-z.]+/maps#', (string)($
       <div class="cnt__ph">
         <?= icon('pin') ?>
         <p><?= e($site['address'] ?? '') ?></p>
-        <?php if ($embed): ?><button class="btn btn--ghost btn--sm" type="button" data-map-show>Показати карту</button><span class="mono muted">Карта завантажиться з Google</span><?php endif; ?>
+        <?php if ($embed): ?><button class="btn btn--ghost btn--sm" type="button" data-map-show>Показати карту</button><span class="muted">Карта завантажиться з Google</span><?php endif; ?>
       </div>
     </div>
   </div>

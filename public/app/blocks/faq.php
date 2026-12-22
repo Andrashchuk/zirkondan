@@ -2,7 +2,7 @@
 <section class="sec sec--alt" id="<?= e($id) ?>">
   <div class="wrap faq">
     <div class="faq__aside">
-      <h2 class="h2"><?= e($d['title'] ?? '') ?></h2>
+      <h2 class="h2"><?= heading($d['title'] ?? '') ?></h2>
       <p class="muted"><?= e($d['text'] ?? '') ?></p>
       <a class="btn btn--ghost btn--sm" href="<?= e(tel_href($site['phone'] ?? '')) ?>"><?= e($site['phone'] ?? '') ?></a>
       <?php if (!empty($site['instagram'])): ?><a class="link-u" href="<?= e($site['instagram']) ?>" target="_blank" rel="noopener"><?= e($d['directText'] ?? 'Direct') ?></a><?php endif; ?>

@@ -264,7 +264,7 @@ $$('[data-map]').forEach((box) => {
   const groups = [
     '.sec .eyebrow, .sec .h2, .sec .h2 + .lead, .works__head',
     '.svc', '.mat, .tech', '.gal__li:not([hidden])', '.why__li', '.ao__dia, .ao__item',
-    '.cyc__li', '.deliv, .pay', '.disc__in > *', '.rev', '.esco__img, .esco__txt', '.proto__box',
+    '.cyc__li', '.cyc__fact', '.disc__in > *', '.rev', '.esco__img, .esco__txt', '.proto__box',
     '.faq__aside, .faq__item', '.ord__in > *', '.cnt__in > *',
   ];
   const targets = new Set();
