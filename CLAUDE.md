@@ -56,9 +56,17 @@
 На ПК Віктора: подвійний клік `start-site.bat` у корені → http://127.0.0.1:8765 (порт 8080 у нього зайнятий). PHP 8.6.1 TS x64 лежить у `php/` (php.ini з gd, curl, fileinfo, mbstring, openssl).
 `cd public && php -S 127.0.0.1:8080` → `/` і `/admin/`. Потрібні розширення gd, curl, fileinfo, mbstring, openssl.
 
-## Статус (18.12.2026)
-- Зроблено: верстка, адмінка, форма й інструкції. Перевірено локально на десктопі й мобільному.
-- Не зроблено:
-  - реальні SMTP і Google Sheets;
-  - хостинг і домен;
-  - відгуки — поки заглушки «[ЗАПОВНИТИ: …]».
+## Додано 22.12.2026
+- Блок `contacts` (`app/blocks/contacts.php`): адреса, графік, маршрут, карта Google (iframe лише після кліку).
+- `reviews`: рейтинг + короткі фрагменти справжніх відгуків із Google Maps (https://maps.app.goo.gl/Df6T1aYq5c1tmtdh9). Вигаданих відгуків не додавати; відгук Mykola Danilchuk не брати — ім'я збігається з власником.
+- `public/privacy.php` — політика; текст у `site.privacy`, рендер `rich_text()` у lib.php. Чернетка, її має перевірити клієнт/юрист.
+- `site`: hours, hoursLd, geo, telegram, viber (порожні месенджери не показуються, `messengers()` у lib.php).
+- `assets/img/og.jpg` — картинка для прев'ю посилання (1200×630).
+- Фільтр галереї `crown` «Коронки та мости».
+- `tools/build-static.py` — збирає `docs/` для GitHub Pages: https://andrashchuk.github.io/zirkondan/ (репозиторій Andrashchuk/zirkondan). Копія з noindex.
+- `icons.php` починається з `<?php` — інакше копіювання додає в SVG зайві метадані.
+
+## Статус (22.12.2026)
+- Працює: сайт, адмінка, форма, Telegram-бот @zirkondan_leads_bot.
+- Не зроблено: хостинг і домен, SMTP, Google Sheets.
+- Чекаємо від клієнта: телефон у Google (+380 50 903 0419) не збігається із сайтом; старий сайт zirkondan-lab.com.ua не відкривається (чий домен?); Telegram/Viber; матеріал нових коронок; доставка в Європу; способи оплати; бренди сканерів; ціни; фото команди.

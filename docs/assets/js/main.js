@@ -169,7 +169,25 @@ $$('[data-ao]').forEach((ao) => {
   };
   $('[data-rev-prev]')?.addEventListener('click', () => step(-1));
   $('[data-rev-next]')?.addEventListener('click', () => step(1));
+  // Стрілки потрібні лише тоді, коли є що гортати
+  const ctl = $('[data-rev-ctl]');
+  const fit = () => { if (ctl) ctl.hidden = track.scrollWidth <= track.clientWidth + 4; };
+  addEventListener('resize', fit);
+  fit();
 })();
+
+/* Карта: iframe Google вантажиться лише після кліку (швидкість і приватність) */
+$$('[data-map]').forEach((box) => {
+  $('[data-map-show]', box)?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = box.dataset.embed;
+    f.title = 'Карта: як знайти лабораторію Zirkondan';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.allowFullscreen = true;
+    box.replaceChildren(f);
+    f.focus();
+  });
+});
 
 /* Нижня панель на телефоні */
 (() => {
@@ -247,7 +265,7 @@ $$('[data-ao]').forEach((ao) => {
     '.sec .eyebrow, .sec .h2, .sec .h2 + .lead, .works__head',
     '.svc', '.mat, .tech', '.gal__li:not([hidden])', '.why__li', '.ao__dia, .ao__item',
     '.cyc__li', '.deliv, .pay', '.disc__in > *', '.rev', '.esco__img, .esco__txt', '.proto__box',
-    '.faq__aside, .faq__item', '.ord__in > *',
+    '.faq__aside, .faq__item', '.ord__in > *', '.cnt__in > *',
   ];
   const targets = new Set();
   groups.forEach((sel) => $$(sel).forEach((el) => {
