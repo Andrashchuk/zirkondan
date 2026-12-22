@@ -30,6 +30,18 @@ $ld = [
     'address'   => ['@type' => 'PostalAddress', 'streetAddress' => 'пр-т Відродження 50А', 'addressLocality' => 'Луцьк', 'addressRegion' => 'Волинська обл.', 'addressCountry' => 'UA'],
     'sameAs'    => array_values(array_filter([$site['instagram'] ?? '', $site['threads'] ?? ''])),
 ];
+if (preg_match('/^\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*$/', (string)($site['geo'] ?? ''), $g)) {
+    $ld['geo'] = ['@type' => 'GeoCoordinates', 'latitude' => (float)$g[1], 'longitude' => (float)$g[2]];
+}
+if (!empty($site['hoursLd'])) {
+    $ld['openingHours'] = $site['hoursLd'];
+}
+foreach ($blocks as $b) {
+    if (($b['type'] ?? '') === 'contacts' && !empty($b['data']['mapUrl'])) {
+        $ld['hasMap'] = $b['data']['mapUrl'];
+    }
+}
+$ld['image'] = base_url() . '/assets/img/og.jpg';
 $faq = null;
 foreach ($blocks as $b) {
     if (($b['type'] ?? '') === 'faq') {
@@ -50,8 +62,11 @@ foreach ($blocks as $b) {
 <meta property="og:title" content="<?= e($site['title'] ?? '') ?>">
 <meta property="og:description" content="<?= e($site['description'] ?? '') ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
+<meta property="og:image" content="<?= e(base_url() . '/' . asset('assets/img/og.jpg')) ?>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <?php if ($hero && !empty($hero['poster'])): [$posterSrc] = img_srcset($hero['poster']); ?>
-<meta property="og:image" content="<?= e(base_url() . '/' . $posterSrc) ?>">
 <link rel="preload" as="image" href="<?= e($posterSrc) ?>" imagesrcset="<?= e(img_srcset($hero['poster'])[1]) ?>" imagesizes="100vw" fetchpriority="high">
 <?php endif; ?>
 <link rel="preload" href="assets/fonts/geologica-cyrillic-shrp-normal.woff2" as="font" type="font/woff2" crossorigin>

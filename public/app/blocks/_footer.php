@@ -16,6 +16,7 @@
       <?php if (!empty($site['threads'])): ?><a href="<?= e($site['threads']) ?>" rel="noopener" target="_blank"><?= icon('threads') ?>Threads: <?= e($site['instagramHandle'] ?? '') ?></a><?php endif; ?>
       <p class="ftr__legal"><?= e($site['license'] ?? '') ?></p>
       <p class="ftr__legal"><?= e($site['owner'] ?? '') ?></p>
+      <a class="ftr__legal" href="privacy.php">Політика конфіденційності</a>
     </div>
   </div>
 </footer>

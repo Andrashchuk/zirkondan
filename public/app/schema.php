@@ -121,11 +121,16 @@ function block_schemas(): array
         'reviews' => ['title' => 'Відгуки', 'fields' => [
             'title' => ['type' => 'text', 'label' => 'Заголовок'],
             'text'  => ['type' => 'textarea', 'label' => 'Опис'],
+            'rating'     => ['type' => 'text', 'label' => 'Рейтинг (напр. 4,8; порожньо — не показувати)'],
+            'ratingNote' => ['type' => 'text', 'label' => 'Підпис до рейтингу'],
             'items' => ['type' => 'list', 'label' => 'Відгуки', 'item' => 'Відгук', 'fields' => [
-                'label'  => ['type' => 'text', 'label' => 'Тип відгуку'],
                 'text'   => ['type' => 'textarea', 'label' => 'Текст відгуку'],
                 'author' => ['type' => 'text', 'label' => 'Автор (ім’я, клініка, місто)'],
+                'label'  => ['type' => 'text', 'label' => 'Звідки відгук'],
+                'stars'  => ['type' => 'text', 'label' => 'Зірок (1–5; порожньо — не показувати)'],
             ]],
+            'url'     => ['type' => 'text', 'label' => 'Посилання на всі відгуки'],
+            'urlText' => ['type' => 'text', 'label' => 'Текст посилання'],
         ]],
         'esco' => ['title' => 'Сканер ESCO', 'fields' => [
             'image' => $img('Фото', [640, 1100]),
@@ -159,6 +164,13 @@ function block_schemas(): array
             'note'       => ['type' => 'text', 'label' => 'Примітка під кнопками'],
             'success'    => ['type' => 'textarea', 'label' => 'Повідомлення після відправки'],
         ]],
+        'contacts' => ['title' => 'Контакти і карта', 'fields' => [
+            'title'     => ['type' => 'text', 'label' => 'Заголовок'],
+            'text'      => ['type' => 'textarea', 'label' => 'Опис'],
+            'mapUrl'    => ['type' => 'text', 'label' => 'Посилання на Google Maps'],
+            'routeText' => ['type' => 'text', 'label' => 'Текст кнопки'],
+            'embedUrl'  => ['type' => 'text', 'label' => 'Адреса карти для вбудовування (google.com/maps…output=embed)'],
+        ]],
     ];
 }
 
@@ -175,6 +187,11 @@ function site_schema(): array
         'instagramHandle' => ['type' => 'text', 'label' => 'Instagram (нікнейм)'],
         'threads'     => ['type' => 'text', 'label' => 'Threads (посилання)'],
         'address'     => ['type' => 'text', 'label' => 'Адреса'],
+        'hours'       => ['type' => 'textarea', 'label' => 'Графік роботи'],
+        'hoursLd'     => ['type' => 'text', 'label' => 'Графік для Google (формат: Mo-Fr 09:00-18:00)'],
+        'geo'         => ['type' => 'text', 'label' => 'Координати для Google (широта,довгота)'],
+        'telegram'    => ['type' => 'text', 'label' => 'Telegram (нікнейм; порожньо — не показувати)'],
+        'viber'       => ['type' => 'text', 'label' => 'Viber (номер; порожньо — не показувати)'],
         'license'     => ['type' => 'text', 'label' => 'Ліцензія'],
         'owner'       => ['type' => 'text', 'label' => 'ФОП'],
         'tagline'     => ['type' => 'text', 'label' => 'Підпис у футері'],
@@ -184,5 +201,6 @@ function site_schema(): array
             'label' => ['type' => 'text', 'label' => 'Назва'],
             'href'  => ['type' => 'text', 'label' => 'Посилання (#services…)'],
         ]],
+        'privacy'     => ['type' => 'textarea', 'label' => 'Політика конфіденційності («## » — заголовок, «- » — пункт списку)'],
     ]];
 }

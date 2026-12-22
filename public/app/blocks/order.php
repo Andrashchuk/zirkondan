@@ -11,6 +11,7 @@
       <div class="ord__c mono">
         <a href="<?= e(tel_href($site['phone'] ?? '')) ?>"><?= e($site['phone'] ?? '') ?></a>
         <?php if (!empty($site['instagram'])): ?><a href="<?= e($site['instagram']) ?>" target="_blank" rel="noopener">Direct: <?= e($site['instagramHandle'] ?? '') ?></a><?php endif; ?>
+        <?php foreach (messengers($site) as $m): ?><a href="<?= e($m['href']) ?>"<?= $m['blank'] ? ' target="_blank" rel="noopener"' : '' ?>><?= e($m['name']) ?></a><?php endforeach; ?>
         <a href="mailto:<?= e($site['email'] ?? '') ?>"><?= e($site['email'] ?? '') ?></a>
       </div>
     </div>
@@ -39,6 +40,7 @@
         <button class="btn btn--dark" type="submit" name="intent" value="case"><?= e($site['ctaPrimary'] ?? 'Надіслати кейс') ?><?= icon('arrow', 'i arr') ?></button>
         <button class="btn btn--line-dark" type="submit" name="intent" value="price"><?= e($site['ctaSecondary'] ?? 'Отримати прайс') ?><?= icon('arrow', 'i arr') ?></button>
       </div>
+      <p class="fld--wide ord__legal">Надсилаючи форму, ви погоджуєтесь з <a href="privacy.php" target="_blank" rel="noopener">політикою конфіденційності</a>.</p>
       <p class="fld--wide ord__note" data-lead-status role="status" aria-live="polite"><?= e($d['note'] ?? '') ?></p>
       <p class="fld--wide ord__ok" data-lead-ok hidden><?= icon('check') ?><?= e($d['success'] ?? 'Дякуємо!') ?></p>
     </form>

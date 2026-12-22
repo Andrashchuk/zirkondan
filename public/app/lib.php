@@ -203,3 +203,37 @@ function rate_reset(string $bucket): void
 {
     @unlink(DATA_DIR . '/ratelimit/' . $bucket . '-' . md5(client_ip()) . '.json');
 }
+
+/** Простий текст → HTML: «## Заголовок», «- пункт списку», порожній рядок = новий абзац. */
+function rich_text(string $src): string
+{
+    $html = '';
+    foreach (preg_split('/\R{2,}/u', trim($src)) ?: [] as $part) {
+        $lines = preg_split('/\R/u', trim($part)) ?: [];
+        if (str_starts_with($lines[0], '## ')) {
+            $html .= '<h2>' . e(substr(array_shift($lines), 3)) . '</h2>';
+        }
+        $list = array_filter($lines, static fn($l) => str_starts_with($l, '- '));
+        if ($lines && count($list) === count($lines)) {
+            $html .= '<ul>' . implode('', array_map(static fn($l) => '<li>' . e(substr($l, 2)) . '</li>', $lines)) . '</ul>';
+        } elseif ($lines) {
+            $html .= '<p>' . implode('<br>', array_map('e', $lines)) . '</p>';
+        }
+    }
+    return $html;
+}
+
+/** Месенджери, заповнені в адмінці (порожні поля не показуються). */
+function messengers(array $site): array
+{
+    $out = [];
+    $tg = ltrim(trim((string)($site['telegram'] ?? '')), '@');
+    if (preg_match('/^\w{4,}$/', $tg)) {
+        $out[] = ['name' => 'Telegram', 'href' => 'https://t.me/' . $tg, 'blank' => true];
+    }
+    $vb = preg_replace('/\D/', '', (string)($site['viber'] ?? ''));
+    if (strlen($vb) >= 10) {
+        $out[] = ['name' => 'Viber', 'href' => 'viber://chat?number=%2B' . $vb, 'blank' => false];
+    }
+    return $out;
+}
