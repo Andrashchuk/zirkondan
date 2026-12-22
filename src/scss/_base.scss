@@ -83,3 +83,6 @@ button { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+// Довгі кнопки на найвужчих екранах переносяться, а не розпирають сторінку
+@include sm { .btn { max-width: 100%; white-space: normal; } }

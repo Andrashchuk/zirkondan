@@ -8,12 +8,14 @@
   @include sm { height: 40px; border-radius: 6px; } }
 .hdr__logo { flex: none; }
 .hdr__nav { display: flex; gap: 28px; margin-inline: auto;
-  a { color: $text2; font-size: 14px; text-decoration: none; padding: 8px 0; transition: color .2s; &:hover { color: $cream; } }
+  a { white-space: nowrap; color: $text2; font-size: 14px; text-decoration: none; padding: 8px 0; transition: color .2s; &:hover { color: $cream; } }
   @include md { display: none; } }
 .hdr__side { display: flex; align-items: center; gap: 16px; margin-left: auto;
   @include up-md { margin-left: 0; } }
 .hdr__phone { font: 400 14px $mono; color: $text2; text-decoration: none; white-space: nowrap; &:hover { color: $cream; } }
 .hdr__call, .hdr__burger { display: none; }
+// Вузький десктоп: телефон ховаємо (він є в меню контактів), щоб меню й кнопка вміщались
+@media (max-width: 1300px) { .hdr__phone { display: none; } .hdr__nav { gap: 24px; } }
 @include md {
   .hdr__phone, .hdr__cta { display: none; }
   .hdr__call, .hdr__burger { display: grid; }
