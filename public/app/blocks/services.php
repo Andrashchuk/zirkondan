@@ -1,5 +1,5 @@
 <?php /** @var array $d @var string $id */ $items = $d['items'] ?? []; $mats = $d['materials'] ?? []; $groups = $d['groups'] ?? [];
-$total = count($mats); foreach ($groups as $g) $total += count(split_list($g['items'] ?? '', "\n")); ?>
+$total = count($mats) + count($groups); ?>
 <section class="sec sec--alt" id="<?= e($id) ?>">
   <div class="wrap">
     <h2 class="h2"><?= heading($d['title'] ?? '') ?></h2>
@@ -39,15 +39,15 @@ $total = count($mats); foreach ($groups as $g) $total += count(split_list($g['it
         </ul>
         <?php if ($groups): ?>
         <?php if (!empty($d['groupsTitle'])): ?><p class="eyebrow"><?= e($d['groupsTitle']) ?></p><?php endif; ?>
-        <div class="mat__groups">
-          <?php foreach ($groups as $g): ?>
-          <section class="mat__card mat__group">
+        <ul class="mat__grid mat__grid--2">
+          <?php foreach ($groups as $i => $g): ?>
+          <li class="mat__card">
+            <span class="mono muted"><?= sprintf('%02d', count($mats) + $i + 1) ?></span>
             <h3><?= heading($g['title'] ?? '') ?></h3>
-            <?php if (!empty($g['note'])): ?><p class="muted"><?= e($g['note']) ?></p><?php endif; ?>
-            <ul><?php foreach (split_list($g['items'] ?? '', "\n") as $p): [$a, $b] = array_pad(explode(': ', $p, 2), 2, ''); ?><li><?php if ($b !== ''): ?><b><?= e($a) ?>:</b> <?= e($b) ?><?php else: ?><?= e($a) ?><?php endif; ?></li><?php endforeach; ?></ul>
-          </section>
+            <ul class="pills" aria-label="Що входить"><?php foreach (split_list($g['list'] ?? '') as $p): ?><li><?= e($p) ?></li><?php endforeach; ?></ul>
+          </li>
           <?php endforeach; ?>
-        </div>
+        </ul>
         <?php endif; ?>
         <?php if (!empty($d['extra'])): ?>
         <p class="eyebrow"><?= e($d['extraTitle'] ?? '') ?></p>

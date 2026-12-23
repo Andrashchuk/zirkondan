@@ -126,6 +126,16 @@ function plural(int $n, string $one, string $few, string $many): string
     return $d === 1 && $h !== 11 ? $one : ($d >= 2 && $d <= 4 && ($h < 12 || $h > 14) ? $few : $many);
 }
 
+/** Додаткові номери з налаштувань: [[номер, чий], ...]. */
+function extra_phones(array $site): array
+{
+    $out = [];
+    foreach (['phone2', 'phone3'] as $k) {
+        if (!empty($site[$k])) $out[] = [$site[$k], $site[$k . 'Label'] ?? ''];
+    }
+    return $out;
+}
+
 function tel_href(string $phone): string
 {
     return 'tel:' . preg_replace('/[^\d+]/', '', $phone);

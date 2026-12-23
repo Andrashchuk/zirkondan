@@ -56,8 +56,7 @@ function block_schemas(): array
             'groupsTitle' => ['type' => 'text', 'label' => 'Перелік конструкцій: заголовок'],
             'groups'     => ['type' => 'list', 'label' => 'Перелік конструкцій', 'item' => 'Група', 'fields' => [
                 'title' => ['type' => 'text', 'label' => 'Назва групи'],
-                'note'  => ['type' => 'text', 'label' => 'Примітка під назвою'],
-                'items' => ['type' => 'textarea', 'label' => 'Конструкції (кожна з нового рядка; слово до двокрапки виділяється)'],
+                'list'  => ['type' => 'textarea', 'label' => 'Що входить (через кому)'],
             ]],
             'extraTitle' => ['type' => 'text', 'label' => 'Додаткові конструкції: заголовок'],
             'extra'      => ['type' => 'textarea', 'label' => 'Додаткові конструкції (через кому)'],
@@ -189,6 +188,8 @@ function site_schema(): array
         'phone'       => ['type' => 'text', 'label' => 'Телефон'],
         'phone2'      => ['type' => 'text', 'label' => 'Телефон 2'],
         'phone2Label' => ['type' => 'text', 'label' => 'Телефон 2: чий номер (напр. помічник керівника)'],
+        'phone3'      => ['type' => 'text', 'label' => 'Телефон 3'],
+        'phone3Label' => ['type' => 'text', 'label' => 'Телефон 3: чий номер'],
         'email'       => ['type' => 'text', 'label' => 'Email'],
         'instagram'   => ['type' => 'text', 'label' => 'Instagram (посилання)'],
         'instagramHandle' => ['type' => 'text', 'label' => 'Instagram (нікнейм)'],

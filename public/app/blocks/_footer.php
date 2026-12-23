@@ -8,7 +8,7 @@
     <div class="ftr__col">
       <p><?= icon('pin') ?>Адреса: <?= e($site['address'] ?? '') ?></p>
       <a href="<?= e(tel_href($site['phone'] ?? '')) ?>"><?= icon('phone') ?><?= e($site['phone'] ?? '') ?></a>
-      <?php if (!empty($site['phone2'])): ?><a href="<?= e(tel_href($site['phone2'])) ?>"><?= icon('phone') ?><?= e($site['phone2']) ?></a><?php endif; ?>
+      <?php foreach (extra_phones($site) as [$num]): ?><a href="<?= e(tel_href($num)) ?>"><?= icon('phone') ?><?= e($num) ?></a><?php endforeach; ?>
       <a href="mailto:<?= e($site['email'] ?? '') ?>"><?= icon('mail') ?>Email: <?= e($site['email'] ?? '') ?></a>
     </div>
     <div class="ftr__col">
