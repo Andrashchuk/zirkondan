@@ -1,4 +1,5 @@
-<?php /** @var array $d @var string $id */ $items = $d['items'] ?? []; $mats = $d['materials'] ?? []; ?>
+<?php /** @var array $d @var string $id */ $items = $d['items'] ?? []; $mats = $d['materials'] ?? []; $groups = $d['groups'] ?? [];
+$total = count($mats); foreach ($groups as $g) $total += count(split_list($g['items'] ?? '', "\n")); ?>
 <section class="sec sec--alt" id="<?= e($id) ?>">
   <div class="wrap">
     <h2 class="h2"><?= heading($d['title'] ?? '') ?></h2>
@@ -19,11 +20,11 @@
       </article>
       <?php endforeach; ?>
     </div>
-    <?php if ($mats): ?>
+    <?php if ($mats || $groups): ?>
     <details class="card mat">
       <summary>
         <span class="mat__ico"><?= icon('layers') ?></span>
-        <span class="mat__t"><span><?= e($d['matTitle'] ?? '') ?></span><span class="muted"><?= count($mats) ?> позицій · <?= e($d['matSub'] ?? '') ?></span></span>
+        <span class="mat__t"><span><?= e($d['matTitle'] ?? '') ?></span><span class="muted"><?= $total ?> <?= plural($total, 'позиція', 'позиції', 'позицій') ?> · <?= e($d['matSub'] ?? '') ?></span></span>
         <span class="mat__plus"><?= icon('plus') ?></span>
       </summary>
       <div class="mat__body">
@@ -36,6 +37,18 @@
           </li>
           <?php endforeach; ?>
         </ul>
+        <?php if ($groups): ?>
+        <?php if (!empty($d['groupsTitle'])): ?><p class="eyebrow"><?= e($d['groupsTitle']) ?></p><?php endif; ?>
+        <div class="mat__groups">
+          <?php foreach ($groups as $g): ?>
+          <section class="mat__card mat__group">
+            <h3><?= heading($g['title'] ?? '') ?></h3>
+            <?php if (!empty($g['note'])): ?><p class="muted"><?= e($g['note']) ?></p><?php endif; ?>
+            <ul><?php foreach (split_list($g['items'] ?? '', "\n") as $p): [$a, $b] = array_pad(explode(': ', $p, 2), 2, ''); ?><li><?php if ($b !== ''): ?><b><?= e($a) ?>:</b> <?= e($b) ?><?php else: ?><?= e($a) ?><?php endif; ?></li><?php endforeach; ?></ul>
+          </section>
+          <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
         <?php if (!empty($d['extra'])): ?>
         <p class="eyebrow"><?= e($d['extraTitle'] ?? '') ?></p>
         <ul class="pills pills--soft"><?php foreach (split_list($d['extra']) as $p): ?><li><?= e($p) ?></li><?php endforeach; ?></ul>

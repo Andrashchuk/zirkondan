@@ -118,6 +118,14 @@ function asset(string $path): string
     return e($path) . '?v=' . $v;
 }
 
+/** Українська форма числівника: 1 позиція, 2 позиції, 5 позицій. */
+function plural(int $n, string $one, string $few, string $many): string
+{
+    $d = $n % 10;
+    $h = $n % 100;
+    return $d === 1 && $h !== 11 ? $one : ($d >= 2 && $d <= 4 && ($h < 12 || $h > 14) ? $few : $many);
+}
+
 function tel_href(string $phone): string
 {
     return 'tel:' . preg_replace('/[^\d+]/', '', $phone);
