@@ -215,6 +215,7 @@
 .ord__ol { li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid rgba($bg, .14); font-weight: 400; }
   span { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid rgba($bg, .3); border-radius: 50%; font: 14px $mono; } }
 .ord__c { display: flex; flex-direction: column; gap: 6px; font-size: 15px; a { text-decoration-color: rgba($bg, .35); text-underline-offset: 4px; } span { color: rgba($bg, .72); } }
+.who { display: inline-block; } // підпис номера переноситься цілком, а не посеред імені
 .ord__f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; align-content: start;
   @include sm { grid-template-columns: 1fr; } }
 .fld--wide { grid-column: 1 / -1; }

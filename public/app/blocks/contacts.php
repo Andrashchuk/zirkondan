@@ -10,7 +10,7 @@ $embed = preg_match('#^https://(www\.|maps\.)?google\.[a-z.]+/maps#', (string)($
       <dl class="cnt__dl">
         <div><dt><?= icon('pin') ?>Адреса</dt><dd><?= e($site['address'] ?? '') ?></dd></div>
         <?php if (!empty($site['hours'])): ?><div><dt><?= icon('clock') ?>Графік</dt><dd><?= nl($site['hours']) ?></dd></div><?php endif; ?>
-        <div><dt><?= icon('phone') ?>Телефон</dt><dd><a href="<?= e(tel_href($site['phone'] ?? '')) ?>"><?= e($site['phone'] ?? '') ?></a><?php foreach (extra_phones($site) as [$num, $who]): ?><br><a href="<?= e(tel_href($num)) ?>"><?= e($num) ?></a><?php if ($who !== ''): ?> <span class="muted"><?= e($who) ?></span><?php endif; ?><?php endforeach; ?></dd></div>
+        <div><dt><?= icon('phone') ?>Телефон</dt><dd><a href="<?= e(tel_href($site['phone'] ?? '')) ?>"><?= e($site['phone'] ?? '') ?></a><?php foreach (extra_phones($site) as [$num, $who]): ?><br><a href="<?= e(tel_href($num)) ?>"><?= e($num) ?></a><?php if ($who !== ''): ?> <span class="muted who"><?= e($who) ?></span><?php endif; ?><?php endforeach; ?></dd></div>
         <?php if ($ms = messengers($site)): ?><div><dt><?= icon('chat') ?>Написати</dt><dd><?php foreach ($ms as $i => $m): ?><?= $i ? ' · ' : '' ?><a href="<?= e($m['href']) ?>"<?= $m['blank'] ? ' target="_blank" rel="noopener"' : '' ?>><?= e($m['name']) ?></a><?php endforeach; ?></dd></div><?php endif; ?>
       </dl>
       <?php if ($map): ?><a class="btn btn--cream" href="<?= e($map) ?>" target="_blank" rel="noopener"><?= e($d['routeText'] ?? 'Прокласти маршрут') ?><?= icon('arrow', 'i arr') ?></a><?php endif; ?>
