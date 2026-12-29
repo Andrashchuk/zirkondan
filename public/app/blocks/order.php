@@ -9,8 +9,7 @@
         <ol class="ord__ol"><?php foreach (split_list($d['steps'] ?? '', "\n") as $i => $st): ?><li><span><?= $i + 1 ?></span><?= e($st) ?></li><?php endforeach; ?></ol>
       </div>
       <div class="ord__c mono">
-        <a href="<?= e(tel_href($site['phone'] ?? '')) ?>"><?= e($site['phone'] ?? '') ?></a>
-        <?php foreach (extra_phones($site) as [$num, $who]): ?><p><a href="<?= e(tel_href($num)) ?>"><?= e($num) ?></a><?php if ($who !== ''): ?> <span class="who"><?= e($who) ?></span><?php endif; ?></p><?php endforeach; ?>
+        <?php foreach (phones($site) as [$num, $who]): ?><p><a href="<?= e(tel_href($num)) ?>"><?= e($num) ?></a><?php if ($who !== ''): ?> <span class="who"><?= e($who) ?></span><?php endif; ?></p><?php endforeach; ?>
         <?php if (!empty($site['instagram'])): ?><a href="<?= e($site['instagram']) ?>" target="_blank" rel="noopener">Direct: <?= e($site['instagramHandle'] ?? '') ?></a><?php endif; ?>
         <?php foreach (messengers($site) as $m): ?><a href="<?= e($m['href']) ?>"<?= $m['blank'] ? ' target="_blank" rel="noopener"' : '' ?>><?= e($m['name']) ?></a><?php endforeach; ?>
         <a href="mailto:<?= e($site['email'] ?? '') ?>"><?= e($site['email'] ?? '') ?></a>
